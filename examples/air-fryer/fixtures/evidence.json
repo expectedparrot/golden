@@ -1,0 +1,27 @@
+{
+  "schema_version":1,
+  "bundle_id":"fictional_air_fryer_research_v1",
+  "sources":[
+    {"id":"manufacturer_pages","url":"https://example.invalid/manufacturers","type":"manufacturer","retrieved_at":"2026-09-09T12:00:00Z"},
+    {"id":"professional_comparison","url":"https://example.invalid/review","type":"professional_review","retrieved_at":"2026-09-09T12:05:00Z"},
+    {"id":"owner_discussions","url":"https://example.invalid/forum","type":"forum","retrieved_at":"2026-09-09T12:10:00Z"}
+  ],
+  "claims":[
+    {"id":"hearth_price","option":"hearth_crisp_6","criterion":"price","value":119,"source_ids":["manufacturer_pages"],"excerpt":"Fictional current price."},
+    {"id":"hearth_flex","option":"hearth_crisp_6","criterion":"flexibility","value":18,"source_ids":["professional_comparison"],"excerpt":"Single basket requires sequential cooking for distinct settings."},
+    {"id":"hearth_clean","option":"hearth_crisp_6","criterion":"cleaning","value":95,"source_ids":["professional_comparison","owner_discussions"],"excerpt":"Simple unobstructed dishwasher-safe basket."},
+    {"id":"hearth_counter","option":"hearth_crisp_6","criterion":"counter_fit","value":96,"source_ids":["manufacturer_pages"],"excerpt":"Fictional width is 11.5 inches."},
+    {"id":"duo_price","option":"duocook_flex_9","criterion":"price","value":179,"source_ids":["manufacturer_pages"],"excerpt":"Fictional current price."},
+    {"id":"duo_flex","option":"duocook_flex_9","criterion":"flexibility","value":100,"source_ids":["manufacturer_pages","professional_comparison"],"excerpt":"Independent zones and removable divider."},
+    {"id":"duo_clean","option":"duocook_flex_9","criterion":"cleaning","value":78,"source_ids":["manufacturer_pages","owner_discussions"],"excerpt":"Dishwasher-safe parts; narrow divider channel sometimes needs wiping."},
+    {"id":"duo_counter","option":"duocook_flex_9","criterion":"counter_fit","value":74,"source_ids":["manufacturer_pages"],"excerpt":"Fictional width is 15 inches and fits the stated space."},
+    {"id":"twin_price","option":"twinbite_8","criterion":"price","value":159,"source_ids":["manufacturer_pages"],"excerpt":"Fictional current price."},
+    {"id":"twin_flex","option":"twinbite_8","criterion":"flexibility","value":88,"source_ids":["professional_comparison"],"excerpt":"Separate drawers cook foods independently but cannot merge."},
+    {"id":"twin_clean","option":"twinbite_8","criterion":"cleaning","value":72,"source_ids":["owner_discussions"],"excerpt":"No divider channel but twice as many large pieces."},
+    {"id":"twin_counter","option":"twinbite_8","criterion":"counter_fit","value":42,"source_ids":["manufacturer_pages"],"excerpt":"Fictional width is 16.5 inches."},
+    {"id":"oven_price","option":"ovenair_mini_12","criterion":"price","value":189,"source_ids":["manufacturer_pages"],"excerpt":"Fictional current price."},
+    {"id":"oven_flex","option":"ovenair_mini_12","criterion":"flexibility","value":54,"source_ids":["professional_comparison"],"excerpt":"Large flat area but no independent cooking zones."},
+    {"id":"oven_clean","option":"ovenair_mini_12","criterion":"cleaning","value":38,"source_ids":["professional_comparison","owner_discussions"],"excerpt":"More interior surfaces; reports conflict about effort."},
+    {"id":"oven_counter","option":"ovenair_mini_12","criterion":"counter_fit","value":22,"source_ids":["manufacturer_pages"],"excerpt":"Fictional width is 17.5 inches."}
+  ]
+}

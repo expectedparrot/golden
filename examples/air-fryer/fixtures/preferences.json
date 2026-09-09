@@ -1,0 +1,6 @@
+{
+  "flexibility":{"weight":50},
+  "cleaning":{"weight":30},
+  "counter_fit":{"weight":20},
+  "$price":{"utility_per_currency":0.45}
+}

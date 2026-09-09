@@ -1,0 +1,3 @@
+[
+  {"criterion":"price","operator":"max","value":200,"reason":"Consumer's explicit hard maximum"}
+]

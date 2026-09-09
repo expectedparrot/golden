@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "live_air_fryer_discovery",
+  "decision": "Choose a new air fryer",
+  "queries": ["best air fryer professional reviews", "air fryer owner experiences reddit"],
+  "questions": [],
+  "source_mix": ["professional_review", "forum"],
+  "urls": [],
+  "limits": {"max_urls": 5, "timeout_seconds": 20}
+}

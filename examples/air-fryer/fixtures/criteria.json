@@ -1,0 +1,6 @@
+[
+  {"id":"price","name":"Current delivered price","unit":"USD","low":100,"high":200,"direction":"min","role":"price"},
+  {"id":"flexibility","name":"Two-food and basket flexibility","unit":"value points","low":0,"high":100,"direction":"max"},
+  {"id":"cleaning","name":"Cleaning fit","unit":"value points","low":0,"high":100,"direction":"max"},
+  {"id":"counter_fit","name":"Counter-space fit","unit":"value points","low":0,"high":100,"direction":"max"}
+]

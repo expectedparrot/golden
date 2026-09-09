@@ -1,0 +1,10 @@
+{
+  "category": "air fryer",
+  "currency": "USD",
+  "region": "US",
+  "household": "two adults and two children",
+  "uses": ["vegetables", "chicken", "frozen snacks", "two foods concurrently"],
+  "comfortable_budget": 150,
+  "hard_budget": 200,
+  "dissatisfaction": "Current basket is too small and traps grease"
+}

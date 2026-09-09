@@ -1,0 +1,21 @@
+{
+  "id": "dual_zone_tradeoff",
+  "purpose": "tradeoff",
+  "wording": "Assume both air fryers are equally easy to clean. Would you prefer a compact single-basket fryer for $119 that may require cooking foods in sequence, or a 3.5-inch-wider divided fryer for $179 that can finish two foods together?",
+  "response_schema": {
+    "type": "multiple_choice",
+    "options": [
+      "Compact single basket for $119",
+      "Divided basket for $179",
+      "Either is acceptable",
+      "Neither is acceptable",
+      "I am unsure"
+    ]
+  },
+  "presentation_order": ["compact_single", "divided_dual"],
+  "held_constant": ["cleaning fit"],
+  "preference_constraint_if_selected": {
+    "Compact single basket for $119": "U(hearth_crisp_6) >= U(duocook_flex_9)",
+    "Divided basket for $179": "U(duocook_flex_9) >= U(hearth_crisp_6)"
+  }
+}

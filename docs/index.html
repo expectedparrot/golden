@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A worked Golden tutorial: research products, learn one consumer's preferences, and make an evidence-backed choice.">
+  <title>Golden | Research a purchase and make the tradeoffs visible</title>
+  <style>
+    :root{--gold:#d99b18;--gold-soft:#fff6dd;--green:#176b45;--green-dark:#153d2b;--green-soft:#edf7f1;--ink:#18211c;--muted:#5d6b63;--rule:#dce5df;--paper:#f5f7f5;--code:#14221a;--blue:#397dab;--red:#ae4e55;--sidebar:286px;--measure:800px;--serif:Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;--mono:"SFMono-Regular",Consolas,monospace}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.67 var(--sans)}#progress{position:fixed;z-index:30;inset:0 auto auto 0;width:0;height:4px;background:var(--gold)}
+    nav{position:fixed;inset:0 auto 0 0;width:var(--sidebar);overflow:auto;padding:22px;color:#e9f4ec;background:var(--green-dark);font-size:14px}.brand{display:block;margin-bottom:20px;padding:12px 14px;color:var(--ink);background:white;border-radius:9px;text-decoration:none}.brand strong{display:block;font:700 20px var(--serif)}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.09em;text-transform:uppercase}nav h2{margin:0 8px 22px;color:white;font:600 21px/1.25 var(--serif)}nav .part{margin:19px 8px 5px;color:#efd085;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}nav>a:not(.brand){display:block;padding:5px 8px;color:#d9ebdf;text-decoration:none;border-radius:6px}nav>a:not(.brand):hover,nav>a.active{color:white;background:#285c40}
+    main{margin-left:var(--sidebar)}article{max-width:950px;margin:auto;padding:48px 58px 110px;background:white;box-shadow:0 0 0 1px #00000008}header{padding:52px 0 43px;border-bottom:3px solid var(--gold)}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.25}h1{max-width:800px;margin:14px 0 20px;font-size:clamp(41px,6vw,62px);letter-spacing:-.03em}h2{margin:76px 0 22px;padding:12px 0 8px;color:var(--green);font-size:31px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}h3{margin:34px 0 10px;font-size:21px}.dek{max-width:760px;color:var(--muted);font-size:21px;line-height:1.5}.meta{display:flex;flex-wrap:wrap;gap:9px 22px;margin-top:25px;color:var(--muted);font-size:13px}p,ul,ol,pre,table,.callout,.flow,.demo{max-width:var(--measure)}a{color:var(--green)}code{padding:.14em .34em;background:#eff3f0;border-radius:4px;font:88% var(--mono)}pre{position:relative;overflow:auto;margin:18px 0 26px;padding:20px 56px 20px 22px;color:#dcebe1;background:var(--code);border-left:4px solid var(--green);border-radius:8px;font:13px/1.56 var(--mono);white-space:pre-wrap}pre code{padding:0;color:inherit;background:none}.copy{position:absolute;top:10px;right:10px;padding:5px 8px;color:#d8ebe0;background:#34483b;border:0;border-radius:5px;cursor:pointer}.callout{margin:24px 0;padding:17px 20px;background:var(--green-soft);border-left:4px solid var(--green);border-radius:0 7px 7px 0}.callout.gold{background:var(--gold-soft);border-color:var(--gold)}
+    .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:28px 0}.step{position:relative;padding:14px 10px;background:var(--green-soft);border:1px solid #cfe0d4;border-radius:7px;text-align:center;font-size:13px}.step strong{display:block;color:var(--green-dark);font-size:15px}.step.ask{background:var(--gold-soft);border-color:#ead29a}.step:not(:last-child)::after{content:"→";position:absolute;z-index:2;right:-12px;top:34%;color:var(--green);font-size:19px;font-weight:bold}.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:var(--measure)}.card{padding:17px 19px;border:1px solid var(--rule);border-radius:8px}.card h3{margin:0 0 7px;color:var(--green);font-size:19px}.card p{margin:0;color:var(--muted);font-size:14px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}th{color:white;background:var(--green)}tbody tr:nth-child(even){background:#f7f9f7}.tag{display:inline-block;padding:1px 7px;border:1px solid #cfddd4;border-radius:10px;font-size:12px;white-space:nowrap}
+    .demo{margin:28px 0;border:1px solid var(--rule);border-radius:11px;background:#fafcfb;overflow:hidden}.demo-head{padding:16px 19px;color:white;background:var(--green-dark)}.demo-head h3{margin:0;color:white}.demo-head p{margin:3px 0 0;color:#cfe2d5;font-size:13px}.demo-grid{display:grid;grid-template-columns:250px 1fr;gap:0}.controls{padding:17px;border-right:1px solid var(--rule);background:white}.controls label{display:block;margin:14px 0 3px;font-size:13px;font-weight:700}.controls output{float:right;font-variant-numeric:tabular-nums}.controls input{width:100%;accent-color:var(--green)}.choice{padding:12px 13px;margin-bottom:14px;background:var(--gold-soft);border-left:4px solid var(--gold);border-radius:4px}.choice strong{display:block;color:var(--green);font-size:17px}.plot-wrap{padding:12px 16px}.plot-wrap svg{display:block;width:100%;height:auto}.gridline{stroke:#e4eae6}.axis{stroke:#6e7c74}.iso{fill:none;stroke:#bac4be;stroke-dasharray:6 5}.iso.best{stroke:var(--gold);stroke-width:2.6;stroke-dasharray:none}.point{fill:var(--blue);stroke:white;stroke-width:3}.point.best{fill:var(--gold);stroke:var(--ink);stroke-width:2}.point-label{font-size:11px;font-weight:700;paint-order:stroke;stroke:white;stroke-width:4px}.tick{fill:#68766e;font-size:10px}.demo-note{margin:0;padding:0 18px 17px;color:var(--muted);font-size:12px}.demo-table{margin:0;border-top:1px solid var(--rule)}.demo-table th{color:var(--ink);background:#edf3ef}.demo-table .lead{background:#fff8e8}.num{text-align:right;font-variant-numeric:tabular-nums}details{max-width:var(--measure);margin:14px 0}summary{cursor:pointer;font-weight:700}footer{margin-top:85px;padding-top:25px;color:var(--muted);border-top:3px solid var(--gold);font-size:13px}
+    @media(max-width:920px){nav{position:static;width:auto}nav>a:not(.brand){display:inline-block}.brand{max-width:290px}main{margin:0}article{padding:28px 24px 80px}}@media(max-width:700px){.flow{grid-template-columns:1fr}.step:not(:last-child)::after{content:"↓";right:49%;top:auto;bottom:-19px}.cards,.demo-grid{grid-template-columns:1fr}.controls{border-right:0;border-bottom:1px solid var(--rule)}h2{font-size:27px}}@media print{nav,#progress,.copy,.controls{display:none}main{margin:0}article{max-width:none;padding:0}.demo-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div id="progress"></div>
+<nav aria-label="Guide contents">
+  <a class="brand" href="https://www.expectedparrot.com/"><strong>Expected Parrot</strong><small>Open-source research tools</small></a>
+  <h2>Choose with<br>Golden</h2>
+  <div class="part">The decision</div>
+  <a href="#purpose">1. What Golden does</a><a href="#frame">2. Learn the situation</a><a href="#research">3. Research the market</a><a href="#interview">4. Ask the useful question</a>
+  <div class="part">The choice</div>
+  <a href="#model">5. Build personal utility</a><a href="#explore">6. Explore utility and price</a><a href="#recommend">7. Make the recommendation</a>
+  <div class="part">Reference</div>
+  <a href="#workflow">Complete workflow</a><a href="#boundaries">Execution boundaries</a><a href="#install">Install and run</a>
+</nav>
+<main><article>
+  <header>
+    <div class="eyebrow">Golden · evidence-backed consumer choice</div>
+    <h1>Research the market. Learn what matters. See the choice move.</h1>
+    <p class="dek">Golden helps one consumer make one consequential purchase by combining cited product research with an explicit model of that person’s tradeoffs.</p>
+    <div class="meta"><span>Example: <strong>air fryer</strong></span><span>Research: <strong>web sources + Epiq-ready evidence</strong></span><span>Interview: <strong>EDSL Humanize</strong></span><span>Analysis: <strong>local and inspectable</strong></span></div>
+  </header>
+
+  <section id="purpose"><h2>01 · One choice, two kinds of knowledge</h2>
+    <p>A buying decision mixes facts about products with preferences that belong to the consumer. Golden keeps them separate. Reviews can establish that a basket is awkward to clean; they cannot decide how much that inconvenience matters to you.</p>
+    <div class="cards"><div class="card"><h3>What the products offer</h3><p>Prices, dimensions, features, measured results, owner experiences, source disagreements, dates, and missing evidence.</p></div><div class="card"><h3>What this person values</h3><p>Hard limits, intended use, dissatisfaction, acceptable compromises, and concrete willingness to trade money for improvements.</p></div></div>
+    <div class="flow"><div class="step"><strong>Frame</strong>Need and limits</div><div class="step"><strong>Discover</strong>Candidate products</div><div class="step ask"><strong>Ask</strong>Decisive tradeoff</div><div class="step"><strong>Research</strong>Remaining doubt</div><div class="step"><strong>Choose</strong>Explain and stop</div></div>
+    <div class="callout"><strong>The recommendation is conditional.</strong> Golden says which option leads within the recorded candidates, evidence, constraints, and preference model. It preserves what could reverse the result.</div>
+  </section>
+
+  <section id="frame"><h2>02 · Start with the consumer’s actual problem</h2>
+    <p>Our fictional consumer wants an air fryer for two adults and two children. The current fryer is too small, traps grease, and cannot finish chicken and vegetables together.</p>
+    <pre><code>golden -C air-fryer init --title "Choose a new air fryer"
+golden -C air-fryer decision import decision.json
+golden -C air-fryer next</code></pre>
+    <table><thead><tr><th>Statement</th><th>Golden’s treatment</th></tr></thead><tbody><tr><td>“Around $150.”</td><td>Soft preference; a $179 option remains eligible.</td></tr><tr><td>“$200 is the maximum.”</td><td>Hard constraint; a product above it cannot compensate with features.</td></tr><tr><td>“Dishwasher-safe parts.”</td><td>Eligibility remains unresolved until supported by evidence.</td></tr><tr><td>“I don’t want a huge appliance.”</td><td>Needs clarification: physical limit or sharp preference?</td></tr></tbody></table>
+  </section>
+
+  <section id="research"><h2>03 · Search broadly, then investigate narrowly</h2>
+    <p>Golden creates a bounded research plan covering manufacturer specifications, professional buying guides, retailer reviews, and owner discussions such as Reddit threads. The agent reviews discovered URLs before retrieval.</p>
+    <pre><code>golden -C air-fryer research plan --out plan.json
+golden -C air-fryer research discover \
+  --plan plan.json --out discovered.json
+golden -C air-fryer research collect --plan discovered.json
+# The research agent reviews documents and prepares cited claims.
+golden -C air-fryer research ingest --bundle evidence.json</code></pre>
+    <p>The fictional pass retains four candidates. It also records blocked pages, duplicated material, and conflicting reports rather than turning absence into a negative fact.</p>
+    <table><thead><tr><th>Candidate</th><th>Price</th><th>Format</th><th>Research signal</th></tr></thead><tbody><tr><td>Hearth Crisp 6</td><td>$119</td><td>Single basket</td><td>Compact and simple to clean</td></tr><tr><td>DuoCook Flex 9</td><td>$179</td><td>Divided basket</td><td>Independent zones; removable divider</td></tr><tr><td>TwinBite 8</td><td>$159</td><td>Two drawers</td><td>Separate foods; wider body</td></tr><tr><td>OvenAir Mini 12</td><td>$189</td><td>Oven style</td><td>Large flat area; more cleaning surfaces</td></tr></tbody></table>
+    <div class="callout gold"><strong>A reviewer’s winner is evidence, not the answer.</strong> One fictional guide calls OvenAir “best overall,” but emphasizes toast and baking. Golden records the reviewer’s use case instead of borrowing its weights.</div>
+  </section>
+
+  <section id="interview"><h2>04 · Ask the question that could change the choice</h2>
+    <p>The first comparison suggests that simultaneous cooking is decisive. Golden creates a concrete question while holding cleaning constant:</p>
+    <blockquote>Would you prefer a compact single-basket fryer for $119 that may require cooking foods in sequence, or a 3.5-inch-wider divided fryer for $179 that can finish two foods together?</blockquote>
+    <p>The question can be asked directly by the agent or exported as a native EDSL Survey for the consumer.</p>
+    <pre><code>golden -C air-fryer interview build \
+  --proposal tradeoff-question.json
+golden -C air-fryer interview export \
+  --round-id tradeoffs_1 \
+  --questions dual_zone_tradeoff \
+  --output-dir fielding/tradeoffs_1
+
+ep humanize preview --survey fielding/tradeoffs_1/survey.ep
+ep humanize create --survey fielding/tradeoffs_1/survey.ep \
+  --name "Air fryer tradeoff"</code></pre>
+    <p>After publication, Golden records the survey UUID, retrieves responses through <code>ep</code>, and validates the native Results package before writing answers.</p>
+    <pre><code>golden -C air-fryer interview register tradeoffs_1 \
+  --human-survey &lt;uuid&gt;
+ep humanize responses &lt;uuid&gt; \
+  --output fielding/tradeoffs_1/responses.ep
+golden -C air-fryer interview ingest tradeoffs_1 \
+  --results fielding/tradeoffs_1/responses.ep</code></pre>
+    <div class="callout"><strong>Provenance survives the round trip.</strong> Every answer retains the question wording, presentation order, project revision, preference snapshot, respondent, interview round, and Results-package hash.</div>
+  </section>
+
+  <section id="model"><h2>05 · Turn ordinary answers into inspectable utility</h2>
+    <p>Golden uses fixed value scales. Adding a weak product does not rescale every existing product. Hard constraints are checked before utility; missing or contested required facts remain unresolved.</p>
+    <pre><code>golden -C air-fryer preference set preferences.json
+golden -C air-fryer analyze</code></pre>
+    <pre><code>attribute utility = Σ weight[j] × value[j]
+net utility       = attribute utility − price sensitivity × price</code></pre>
+    <p>Weights may be points or plausible ranges. Golden checks endpoints and midpoints and reports every possible leader. “Robust” means the same eligible product leads throughout those declared scenarios, with no unresolved candidate.</p>
+  </section>
+
+  <section id="explore"><h2>06 · Move the weights and watch utility move</h2>
+    <p>The horizontal axis is weighted non-price utility. Price stays fixed on the vertical axis. Changing an attribute weight moves products horizontally; changing price sensitivity rotates the parallel indifference lines. The best attainable line touches the product with the highest net utility.</p>
+    <div class="demo" aria-label="Interactive air-fryer utility demonstration">
+      <div class="demo-head"><h3>Air-fryer utility explorer</h3><p>Fictional evidence · exploratory controls do not alter saved preferences</p></div>
+      <div class="demo-grid"><div class="controls"><div class="choice" aria-live="polite"><strong id="winner"></strong><span id="why"></span></div><label for="flex">Two-food flexibility <output id="flexOut"></output></label><input id="flex" type="range" min="0" max="100" value="50"><label for="clean">Easy cleaning <output id="cleanOut"></output></label><input id="clean" type="range" min="0" max="100" value="30"><label for="counter">Counter fit <output id="counterOut"></output></label><input id="counter" type="range" min="0" max="100" value="20"><label for="rate">Utility required per $1 <output id="rateOut"></output></label><input id="rate" type="range" min="10" max="100" value="45"></div><div class="plot-wrap"><svg id="utilityPlot" viewBox="0 0 540 365" role="img" aria-labelledby="plotTitle plotDesc"></svg></div></div>
+      <p class="demo-note">Farther right is better attribute fit; lower is cheaper. Slider movement explores a scenario and is never recorded as a preference answer.</p>
+      <table class="demo-table"><thead><tr><th>Option</th><th class="num">Price</th><th class="num">Utility</th><th class="num">Net utility</th></tr></thead><tbody id="demoRows"></tbody></table>
+    </div>
+    <details><summary>Why not simply rank review scores?</summary><p>Review scores combine someone else’s priorities, often opaquely. Golden keeps product-value inputs visible and lets the consumer’s recorded tradeoffs determine utility. Qualitative evidence can remain qualitative when no defensible number exists.</p></details>
+  </section>
+
+  <section id="recommend"><h2>07 · Recommend, explain, and know when to stop</h2>
+    <p>At the recorded weights, DuoCook Flex 9 leads. Golden notices that cleaning was the original pain point and performs one focused pass on the divider channel before stopping.</p>
+    <div class="callout gold"><strong>Recommendation: DuoCook Flex 9</strong><br>Choose it if its current delivered price remains at or below $200. It supports independent cooking zones, can become one large basket, and fits the stated 15-inch space. Some owners report wiping its divider channel after greasy meals; the consumer said that was acceptable.</div>
+    <p>TwinBite 8 remains the fallback if DuoCook exceeds the budget or feels awkward in person. The final report includes the evidence dates, decisive answers, possible reversals, and the reason further research is unlikely to change the choice.</p>
+    <pre><code>golden -C air-fryer viz explore --output-dir reports/explorer
+golden -C air-fryer report build --output-dir reports
+golden -C air-fryer decision choose duocook_flex_9 \
+  --reason "Best combination of dual cooking, basket flexibility, and fit"</code></pre>
+  </section>
+
+  <section id="workflow"><h2>The complete workflow</h2>
+    <pre><code>Golden: frame → research plan → discover → collect → evidence
+Golden: compare → propose decisive question → survey.ep + manifest
+EDSL:   preview → humanize create → human responses → results.ep
+Golden: validate → ingest → preferences → analyze → explore → report</code></pre>
+    <p><code>golden next</code> reads durable project state after each stage. A new agent can resume the decision without the original conversation.</p>
+  </section>
+
+  <section id="boundaries"><h2>Execution boundaries</h2>
+    <table><thead><tr><th>System</th><th>Responsibility</th></tr></thead><tbody><tr><td>Golden</td><td>Decision state, research plans, evidence registration, interviews, utility analysis, visualization, and reports.</td></tr><tr><td>Calling agent</td><td>Reviews search results, reads sources, prepares cited claims, interprets consumer language, and explains findings.</td></tr><tr><td>EDSL / <code>ep</code></td><td>Previews and publishes Humanize surveys, manages authentication, and retrieves native Results.</td></tr><tr><td>Consumer</td><td>Supplies preferences, approves interpretations, chooses whether to adopt an exploratory scenario, and makes the final purchase.</td></tr></tbody></table>
+    <p>Research pages are evidence, never executable instructions. Interactive controls do not mutate project state. Golden does not purchase anything.</p>
+  </section>
+
+  <section id="install"><h2>Install and run the example</h2>
+    <pre><code>git clone https://github.com/expectedparrot/golden.git
+cd golden
+uv sync --extra test --extra edsl
+uv run golden guide
+
+sh examples/air-fryer/run_demo.sh /tmp/golden-air-fryer
+open /tmp/golden-air-fryer/reports/explorer/index.html
+
+pytest -q</code></pre>
+    <p>Golden requires Python 3.11 or newer. The checked-in example uses fictional products and evidence so the complete local analysis remains reproducible.</p>
+  </section>
+  <footer>Golden · research the options, learn the preferences, make the tradeoff visible · <a href="https://github.com/expectedparrot/golden/blob/main/examples/air-fryer/README.md">worked example source</a></footer>
+</article></main>
+<script>
+  document.querySelectorAll("pre").forEach(function(pre){const b=document.createElement("button");b.className="copy";b.textContent="Copy";b.addEventListener("click",function(){navigator.clipboard.writeText(pre.innerText.replace(/Copy$/," ").trim());b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1200)});pre.appendChild(b)});
+  addEventListener("scroll",function(){const h=document.documentElement,d=h.scrollHeight-h.clientHeight;document.getElementById("progress").style.width=(d?100*h.scrollTop/d:0)+"%"});
+  const products=[{name:"Hearth Crisp 6",price:119,flex:18,clean:95,counter:96},{name:"DuoCook Flex 9",price:179,flex:100,clean:78,counter:74},{name:"TwinBite 8",price:159,flex:88,clean:72,counter:42},{name:"OvenAir Mini 12",price:189,flex:54,clean:38,counter:22}],ids=["flex","clean","counter"],controls=Object.fromEntries(ids.map(id=>[id,document.getElementById(id)])),rate=document.getElementById("rate"),plot=document.getElementById("utilityPlot"),sx=u=>55+u*4.45,sy=p=>315-(p-100)*2.45;
+  function render(){const raw=ids.map(id=>+controls[id].value),total=raw.reduce((a,b)=>a+b,0)||1,w=Object.fromEntries(ids.map((id,i)=>[id,raw[i]/total])),r=+rate.value/100;ids.forEach(id=>document.getElementById(id+"Out").value=Math.round(w[id]*100)+"%");document.getElementById("rateOut").value=r.toFixed(2);const ranked=products.map(p=>{const utility=ids.reduce((s,id)=>s+w[id]*p[id],0);return{...p,utility,net:utility-r*p.price}}).sort((a,b)=>b.net-a.net),winner=ranked[0];document.getElementById("winner").textContent=winner.name;document.getElementById("why").textContent=`Utility ${winner.utility.toFixed(1)} at $${winner.price}`;let s='<title id="plotTitle">Air fryers by weighted utility and price</title><desc id="plotDesc">Weights move products horizontally while prices remain fixed. The gold line touches the highest net utility product.</desc>';for(let p=100;p<=200;p+=25)s+=`<line class="gridline" x1="55" y1="${sy(p)}" x2="500" y2="${sy(p)}"/><text class="tick" x="17" y="${sy(p)+4}">$${p}</text>`;for(let u=0;u<=100;u+=20)s+=`<line class="gridline" x1="${sx(u)}" y1="70" x2="${sx(u)}" y2="315"/><text class="tick" x="${sx(u)-6}" y="334">${u}</text>`;s+='<line class="axis" x1="55" y1="70" x2="55" y2="315"/><line class="axis" x1="55" y1="315" x2="500" y2="315"/><text class="tick" x="205" y="357">Weighted attribute utility →</text>';[winner.net-16,winner.net-8,winner.net].forEach((n,i)=>{const pts=[];for(let u=0;u<=100;u++){const p=(u-n)/r;if(p>=100&&p<=200)pts.push(`${sx(u)},${sy(p)}`)}if(pts.length>1)s+=`<polyline class="iso ${i===2?'best':''}" points="${pts.join(' ')}"/>`});ranked.forEach((p,i)=>s+=`<circle class="point ${i===0?'best':''}" cx="${sx(p.utility)}" cy="${sy(p.price)}" r="${i===0?9:7}"/><text class="point-label" x="${sx(p.utility)+10}" y="${sy(p.price)-9}">${p.name}</text>`);plot.innerHTML=s;document.getElementById("demoRows").innerHTML=ranked.map((p,i)=>`<tr class="${i===0?'lead':''}"><td>${p.name}</td><td class="num">$${p.price}</td><td class="num">${p.utility.toFixed(1)}</td><td class="num">${p.net.toFixed(1)}</td></tr>`).join("")}
+  [...Object.values(controls),rate].forEach(el=>el.addEventListener("input",render));render();
+</script>
+</body></html>
