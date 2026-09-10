@@ -92,6 +92,10 @@ Golden enumerates range endpoints and midpoints as transparent sensitivity
 scenarios. A recommendation is `robust` only when the same eligible option
 leads in all enumerated scenarios and no option remains unresolved.
 
+## License
+
+Golden is released under the [MIT License](LICENSE).
+
 ## Development
 
 ```bash
