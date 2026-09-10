@@ -1,5 +1,9 @@
 # Golden
 
+<p align="center">
+  <img src="docs/assets/golden-artwork.png" width="760" alt="Golden artwork: an Expected Parrot evaluating product ratings">
+</p>
+
 Golden is an agent-first CLI for evidence-backed consumer decisions. It keeps
 product research separate from personal preferences, evaluates hard constraints
 before utility, and builds a standalone utility-versus-price explorer.
