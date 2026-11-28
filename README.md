@@ -11,7 +11,7 @@ before utility, and builds a standalone utility-versus-price explorer.
 The design is documented in [SPEC.md](SPEC.md). A worked product simulation is
 in [examples/air-fryer](examples/air-fryer/README.md).
 
-Planning a study with Golden? Read the [workflow guide](GUIDE.md) before drafting the plan. It is available before installation.
+Run `golden guide` for the workflow and `golden next` in the project directory for the next step.
 
 ```bash
 uv sync --extra test
